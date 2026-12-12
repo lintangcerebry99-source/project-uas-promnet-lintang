@@ -13,6 +13,12 @@
                     <span>Dashboard</span>
                 </a>
             </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ route('admin.data-menu') }}" class="sidebar-menu-link {{ request()->routeIs('admin.data-menu*') ? 'active' : '' }}">
+                    <i class="bi bi-list-ul"></i>
+                    <span>Data Menu</span>
+                </a>
+            </li>
         </ul>
     </div>
 

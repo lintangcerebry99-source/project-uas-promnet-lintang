@@ -2,17 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Menu;
 
 class HomeController extends Controller
 {
     public function beranda()
     {
-        
+        return view('user.beranda');
     }
 
     public function katalogMenu()
     {
-        return view('user.katalog.menu');
+        $menu = Menu::with('kategori')->latest()->get();
+
+        return view('user.katalog', compact('menu'));
     }
 }

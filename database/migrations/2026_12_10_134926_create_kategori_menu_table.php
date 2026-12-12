@@ -11,8 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('kategori_menu', function (Blueprint $table) {
+            Schema::create('kategori_menu', function (Blueprint $table) {
             $table->id();
+            $table->string('nama_kategori', 100)->unique();
+            $table->text('deskripsi')->nullable();
             $table->timestamps();
         });
     }

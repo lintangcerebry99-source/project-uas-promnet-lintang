@@ -28,8 +28,8 @@
                href="{{ route('user.beranda') }}">Beranda</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link {{ request()->routeIs('user.menu') ? 'fw-bold text-cery-brown' : '' }}"
-               href="{{ route('user.menu') }}">Menu Dessert & Drinks</a>
+            <a class="nav-link {{ request()->routeIs('user.katalog-menu') ? 'fw-bold text-cery-brown' : '' }}"
+               href="{{ route('user.katalog-menu') }}">Menu Dessert & Drinks</a>
           </li>
           @auth
             @if (! Auth::user()->isAdmin())
