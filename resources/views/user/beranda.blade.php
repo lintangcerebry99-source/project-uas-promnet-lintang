@@ -1,11 +1,11 @@
 @extends('layout.user')
 
-@section('title', 'Beranda — Cafe Cery')
+@section('title', 'Beranda — Cery Coffee')
 
 @section('content')
 <section class="py-5 text-center">
   <div class="container py-5">
-    <h1 class="display-5 fw-bold mb-3">Selamat Datang di Cafe Cery</h1>
+    <h1 class="display-5 fw-bold mb-3">Selamat Datang di Cery Coffee</h1>
     <p class="lead text-muted mb-4">
       Nikmati racikan Artisan Coffee, Signature Drinks, dan Homemade Dessert terbaik kami.
     </p>

@@ -9,25 +9,24 @@ class Reservasi extends Model
     protected $table = 'reservasi';
 
     protected $fillable = [
+        'kode_reservasi',
         'user_id',
-        'nama_pemesan',
-        'tanggal',
-        'waktu',
+        'tanggal_reservasi',
+        'jam_reservasi',
         'jumlah_orang',
-        'lokasi_meja',
-        'status',
+        'area_meja',
         'catatan',
+        'total_harga',
+        'status',
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'tanggal' => 'date',
-        ];
-    }
 
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function detail()
+    {
+        return $this->hasMany(DetailReservasi::class, 'reservasi_id');
     }
 }

@@ -1,45 +1,46 @@
 @extends('layout.user')
 
-@section('title', 'Reservasi Saya — Cafe Cery')
+@section('title', 'Reservasi Saya - Cery Coffee')
 
 @section('content')
-<section class="py-5">
-  <div class="container">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <h1 class="h3 fw-bold text-cery-brown mb-0">Reservasi Saya</h1>
-      <a href="{{ route('user.reservasi.create') }}" class="btn btn-dark">Buat Reservasi</a>
-    </div>
+  <section class="py-5">
+    <div class="container">
+      <h2 class="fw-bold text-cery-brown mb-1">Reservasi Saya</h2>
+      <p class="text-muted mb-4">Riwayat reservasi atas nama <strong>{{ Auth::user()->name }}</strong>.</p>
 
-    @if (session('success'))
-      <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
+      @if (session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+      @endif
 
-    @if ($reservasi->isEmpty())
-      <div class="alert alert-light border">Belum ada reservasi.</div>
-    @else
-      <div class="table-responsive">
-        <table class="table align-middle">
-          <thead><tr><th>Tanggal</th><th>Waktu</th><th>Jumlah</th><th>Lokasi</th><th>Status</th><th>Aksi</th></tr></thead>
-          <tbody>
-            @foreach ($reservasi as $item)
-              <tr>
-                <td>{{ $item->tanggal->translatedFormat('d M Y') }}</td>
-                <td>{{ $item->waktu }}</td>
-                <td>{{ $item->jumlah_orang }} orang</td>
-                <td>{{ $item->lokasi_meja }}</td>
-                <td><span class="badge bg-secondary">{{ ucfirst($item->status) }}</span></td>
-                <td>
-                  <form action="{{ route('user.reservasi.destroy', $item) }}" method="POST" onsubmit="return confirm('Batalkan reservasi ini?')">
-                    @csrf @method('DELETE')
-                    <button type="submit" class="btn btn-outline-danger btn-sm">Batalkan</button>
-                  </form>
-                </td>
-              </tr>
+      @forelse ($reservasi as $item)
+        <div class="card border-0 shadow-sm p-4 mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+              <span class="badge bg-secondary">{{ $item->kode_reservasi }}</span>
+              <strong class="ms-2">{{ $item->tanggal_reservasi }} ({{ $item->jam_reservasi }})</strong>
+              <span class="text-muted ms-2">| {{ $item->area_meja }} ({{ $item->jumlah_orang }} org)</span>
+            </div>
+            <span class="badge bg-warning text-dark">{{ $item->status }}</span>
+          </div>
+
+          <ul class="mb-2">
+            @foreach ($item->detail as $det)
+              <li>{{ $det->menu->nama_menu ?? 'Menu' }} — {{ $det->jumlah }}x (Rp {{ number_format($det->subtotal, 0, ',', '.') }})</li>
             @endforeach
-          </tbody>
-        </table>
-      </div>
-    @endif
-  </div>
-</section>
+          </ul>
+
+          <div class="fw-bold text-cery-brown">
+            Total Bayar: Rp {{ number_format($item->total_harga, 0, ',', '.') }}
+          </div>
+        </div>
+      @empty
+        <div class="card border-0 shadow-sm p-5 text-center">
+          <p class="text-muted mb-3">Belum ada riwayat reservasi.</p>
+          <div>
+            <a href="{{ route('user.katalog-menu') }}" class="btn btn_one">Lihat Katalog Menu</a>
+          </div>
+        </div>
+      @endforelse
+    </div>
+  </section>
 @endsection

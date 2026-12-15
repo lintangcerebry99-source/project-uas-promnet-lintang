@@ -1,6 +1,6 @@
 @extends('layout.user')
 
-@section('title', 'Buat Reservasi — Cafe Cery')
+@section('title', 'Buat Reservasi — Cery Coffee')
 
 @section('content')
 <section class="py-5">

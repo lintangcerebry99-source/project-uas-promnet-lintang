@@ -15,7 +15,7 @@ class DashboardController extends Controller
         $totalKategori = KategoriMenu::count();
         $menuTersedia  = Menu::where('stok', '>', 0)->count();
         $menuHabis     = Menu::where('stok', 0)->count();
-        $reservasiHariIni = Reservasi::whereDate('tanggal', today())->count();
+        $reservasiHariIni = Reservasi::whereDate('tanggal_reservasi', today())->count();
         $reservasiPending = Reservasi::where('status', 'pending')->count();
 
         return view('admin.dashboard', compact(

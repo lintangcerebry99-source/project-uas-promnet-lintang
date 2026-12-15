@@ -1,14 +1,24 @@
 @extends('layout.admin')
 
-@section('title', 'Edit Menu')
-@section('subtitle', 'Perbarui data menu Cafe Cery')
+@section('title', 'Ubah Menu')
+@section('subtitle', 'Perbarui data menu yang dipilih')
 
 @section('content')
-<div class="table-card-custom p-4">
-  <form action="{{ route('admin.data-menu.update', $menu) }}" method="POST" enctype="multipart/form-data">
-    @csrf
-    @method('PUT')
-    @include('admin.menu.form', ['menu' => $menu])
-  </form>
-</div>
+  <div class="text-start">
+    <form action="{{ route('admin.menu.update', $menu) }}" method="POST" enctype="multipart/form-data">
+      @csrf
+      @method('PUT')
+
+      @include('admin.menu._form')
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-custom btn-custom-primary">
+          <i class="bi bi-check-lg"></i> Simpan Perubahan
+        </button>
+        <a href="{{ route('admin.menu.index') }}" class="btn-custom btn-custom-secondary">
+          Batal
+        </a>
+      </div>
+    </form>
+  </div>
 @endsection

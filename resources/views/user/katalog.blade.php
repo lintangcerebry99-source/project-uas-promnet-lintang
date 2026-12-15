@@ -1,11 +1,26 @@
 @extends('layout.user')
 
-@section('title', 'Katalog Menu — Cafe Cery')
+@section('title', 'Katalog Menu — Cery Coffee')
 
 @section('content')
 <section class="py-5">
   <div class="container">
     <h1 class="h3 fw-bold text-cery-brown mb-4">Menu Dessert & Drinks</h1>
+
+        @if (session('success'))
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ session('success') }}
+        <a href="{{ route('user.keranjang.index') }}" class="fw-bold text-decoration-underline ms-2">Lihat Keranjang</a>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    @endif
+
+    @if (session('error'))
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        {{ session('error') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    @endif
 
     @if ($menu->isEmpty())
       <div class="alert alert-light border">Belum ada menu yang tersedia.</div>
@@ -26,6 +41,20 @@
                   <span class="badge {{ $item->stok > 0 ? 'bg-success' : 'bg-danger' }}">
                     {{ $item->stok > 0 ? 'Tersedia' : 'Habis' }}
                   </span>
+                </div>
+                <div class="mt-3">
+                  @if ($item->stok > 0)
+                    <form action="{{ route('user.keranjang.tambah', $item) }}" method="POST">
+                      @csrf
+                      <button type="submit" class="btn btn_one btn-sm w-100">
+                        <i class="bi bi-bag-plus me-1"></i> Tambah ke Keranjang
+                      </button>
+                    </form>
+                  @else
+                    <button type="button" class="btn btn-secondary btn-sm w-100" disabled>
+                      Stok Habis
+                    </button>
+                  @endif
                 </div>
               </div>
             </div>

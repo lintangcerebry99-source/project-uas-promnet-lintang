@@ -24,4 +24,9 @@ class Menu extends Model
     {
         return $this->belongsTo(KategoriMenu::class, 'kategori_menu_id');
     }
+
+    public function getGambarUrlAttribute(): ?string
+    {
+        return $this->gambar ? asset('storage/' . $this->gambar) : null;
+    }
 }

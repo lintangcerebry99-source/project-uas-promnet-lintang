@@ -17,4 +17,15 @@ class HomeController extends Controller
 
         return view('user.katalog', compact('menu'));
     }
+
+    public function reservasiSaya()
+    {
+        $user = Auth::user();
+        $reservasi = Reservasi::with('detail.menu')
+            ->where('user_id', $user->id)
+            ->latest()
+            ->get();
+
+        return view('user.reservasi.index', compact('user', 'reservasi'));
+    }
 }
